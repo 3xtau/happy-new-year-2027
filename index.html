@@ -1,0 +1,1519 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>元旦快乐 · 2027｜一封专属新年祝福</title>
+<meta name="description" content="2027 元旦快乐！告诉我你和许雨嘉的关系，查收属于你的新年烟花、新年签与祝福。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏮</text></svg>">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+/* ============ 基础变量与重置 ============ */
+:root{
+  --red-deep:#2a0505;
+  --red:#7a1212;
+  --red-bright:#d4342c;
+  --gold:#f6d58b;
+  --gold-deep:#d9a944;
+  --gold-light:#fff1c1;
+  --ink:#fff6e6;
+  --ink-dim:rgba(255,246,230,.72);
+  --card-bg:rgba(74,10,10,.78);
+  --gold-line:rgba(246,213,139,.55);
+  --serif:"Noto Serif SC","STKaiti","KaiTi","楷体",serif;
+  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{height:100%;}
+body{
+  font-family:var(--sans);
+  color:var(--ink);
+  background:
+    radial-gradient(120% 80% at 50% -10%, #6e1414 0%, #430a0a 38%, #220404 70%, #160202 100%);
+  overflow:hidden;
+  position:fixed;
+  inset:0;
+  -webkit-font-smoothing:antialiased;
+  touch-action:manipulation;
+}
+button{font-family:inherit;color:inherit;border:none;background:none;cursor:pointer;}
+input{font-family:inherit;}
+
+@media (min-width:560px){
+  body::after{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:radial-gradient(60% 100% at 50% 50%, transparent 0%, rgba(0,0,0,.45) 100%);
+  }
+}
+
+/* ============ 烟花画布 / 漂浮物 ============ */
+#fw{position:fixed;inset:0;z-index:1;pointer-events:none;}
+.dust{position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden;}
+.dust span{
+  position:absolute;bottom:-12px;border-radius:50%;
+  background:radial-gradient(circle,#fff3cf 0%,var(--gold-deep) 70%,transparent 100%);
+  opacity:0;animation:rise linear infinite;
+}
+.dust span.char{
+  background:none;border-radius:0;bottom:-34px;
+  font-family:var(--serif);font-weight:700;color:rgba(246,213,139,.55);
+  text-shadow:0 0 14px rgba(232,182,76,.45);
+  white-space:nowrap;
+}
+@keyframes rise{
+  0%{transform:translateY(0) translateX(0) scale(.8);opacity:0;}
+  12%{opacity:.85;}
+  80%{opacity:.45;}
+  100%{transform:translateY(-106vh) translateX(26px) scale(1.08);opacity:0;}
+}
+
+/* ============ 灯笼 ============ */
+.lantern{
+  position:fixed;top:-6px;z-index:3;width:64px;pointer-events:none;
+  transform-origin:50% 0;animation:swing 4.6s ease-in-out infinite alternate;
+}
+.lantern-left{left:max(14px,calc(50% - 250px));}
+.lantern-right{right:max(14px,calc(50% - 250px));animation-delay:-2.3s;}
+.lantern .rope{width:2px;height:22px;margin:0 auto;background:linear-gradient(var(--gold-deep),var(--gold));}
+.lantern .cap{
+  width:30px;height:9px;margin:0 auto;border-radius:4px;
+  background:linear-gradient(#fff0bd,var(--gold-deep));
+}
+.lantern .lbody{
+  position:relative;width:60px;height:50px;margin:-1px auto 0;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#ff7a5c 0%,#d4342c 45%,#8f1414 100%);
+  box-shadow:0 0 26px rgba(255,120,70,.55),inset 0 -6px 12px rgba(90,8,8,.55);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--serif);font-weight:900;font-size:24px;color:var(--gold-light);
+  text-shadow:0 1px 4px rgba(120,20,0,.8);
+}
+.lantern .lbody::before,.lantern .lbody::after{
+  content:"";position:absolute;top:4px;bottom:4px;width:1px;
+  background:rgba(255,220,150,.35);
+}
+.lantern .lbody::before{left:16px;}
+.lantern .lbody::after{right:16px;}
+.lantern .tassel{
+  width:2px;height:20px;margin:0 auto;
+  background:linear-gradient(var(--gold),rgba(217,169,68,.2));
+  position:relative;
+}
+.lantern .tassel::after{
+  content:"";position:absolute;left:50%;bottom:-7px;transform:translateX(-50%);
+  width:8px;height:10px;border-radius:0 0 6px 6px;
+  background:linear-gradient(var(--gold),var(--red-bright));
+}
+@keyframes swing{from{transform:rotate(-5deg);}to{transform:rotate(5deg);}}
+@media (max-width:380px){.lantern{transform:scale(.78);transform-origin:top center;}.lantern-left{left:4px;}.lantern-right{right:4px;}}
+
+/* ============ 主容器与屏幕切换 ============ */
+#app{
+  position:relative;z-index:5;
+  width:100%;max-width:480px;height:100%;margin:0 auto;
+  padding:calc(58px + env(safe-area-inset-top)) 24px calc(26px + env(safe-area-inset-bottom));
+  display:flex;flex-direction:column;justify-content:center;
+  overflow-y:auto;-webkit-overflow-scrolling:touch;
+}
+.screen{display:none;flex-direction:column;width:100%;margin:auto 0;}
+.screen.active{display:flex;animation:fadeUp .65s cubic-bezier(.22,.8,.32,1) both;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px);}to{opacity:1;transform:translateY(0);}}
+
+/* ============ 封面屏 ============ */
+.cover{text-align:center;align-items:center;}
+.cover .en{
+  font-size:12px;letter-spacing:.42em;text-indent:.42em;
+  color:var(--gold);opacity:.85;margin-bottom:18px;
+}
+.cover h1{
+  font-family:var(--serif);font-weight:900;
+  font-size:clamp(56px,17vw,84px);line-height:1.08;letter-spacing:.06em;
+  background:linear-gradient(180deg,#fff6d8 0%,var(--gold) 45%,var(--gold-deep) 75%,#b9822f 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 4px 18px rgba(232,182,76,.35)) drop-shadow(0 2px 2px rgba(80,10,0,.6));
+  animation:titleGlow 3s ease-in-out infinite alternate;
+}
+.cover h1 .small{display:block;font-size:.42em;letter-spacing:.5em;text-indent:.5em;margin-top:10px;font-weight:700;}
+@keyframes titleGlow{from{filter:drop-shadow(0 4px 14px rgba(232,182,76,.25));}to{filter:drop-shadow(0 6px 28px rgba(255,200,110,.55));}}
+.cover .sub{
+  margin-top:20px;font-family:var(--serif);font-size:15px;letter-spacing:.34em;text-indent:.34em;
+  color:var(--ink-dim);
+}
+.cover .divider{
+  display:flex;align-items:center;gap:10px;margin:26px auto 30px;width:70%;color:var(--gold-deep);
+}
+.cover .divider::before,.cover .divider::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,var(--gold-line));}
+.cover .divider::after{background:linear-gradient(90deg,var(--gold-line),transparent);}
+
+.tip{margin-top:16px;font-size:12px;line-height:1.7;color:var(--ink-dim);text-align:center;}
+
+/* ============ 通用按钮 ============ */
+.btn-primary{
+  width:100%;padding:15px 22px;border-radius:999px;
+  font-size:16px;font-weight:700;letter-spacing:.12em;
+  color:#4a1206;
+  background:linear-gradient(180deg,#ffe9ad 0%,var(--gold) 42%,var(--gold-deep) 100%);
+  box-shadow:0 8px 24px rgba(217,169,68,.35),inset 0 1px 0 rgba(255,255,255,.7),inset 0 -2px 6px rgba(150,90,20,.35);
+  transition:transform .15s ease,box-shadow .15s ease;
+}
+.btn-primary:active{transform:scale(.97);box-shadow:0 4px 14px rgba(217,169,68,.3);}
+.btn-ghost{
+  padding:11px 16px;border-radius:999px;font-size:13.5px;letter-spacing:.06em;
+  color:var(--gold-light);border:1px solid var(--gold-line);
+  background:rgba(120,24,24,.35);backdrop-filter:blur(4px);
+  transition:transform .15s ease,background .15s ease;
+}
+.btn-ghost:active{transform:scale(.96);background:rgba(160,40,30,.5);}
+
+/* ============ 输入屏 ============ */
+.input-screen .h2{
+  font-family:var(--serif);font-size:clamp(24px,6.5vw,30px);font-weight:700;
+  text-align:center;margin-bottom:6px;color:var(--gold-light);
+}
+.input-screen .h2-sub{text-align:center;font-size:13px;color:var(--ink-dim);margin-bottom:26px;}
+.field{margin-bottom:18px;}
+.field label{display:block;font-size:13px;color:var(--gold);margin-bottom:8px;letter-spacing:.08em;}
+.field input{
+  width:100%;padding:14px 16px;border-radius:14px;font-size:16px;color:var(--ink);
+  background:rgba(40,4,4,.55);border:1px solid rgba(246,213,139,.3);
+  outline:none;transition:border-color .2s,box-shadow .2s;
+}
+.field input::placeholder{color:rgba(255,240,220,.38);}
+.field input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(246,213,139,.14);}
+.field input.shake{animation:shakeX .42s ease;border-color:#ff8a7a;}
+@keyframes shakeX{0%,100%{transform:translateX(0);}20%{transform:translateX(-7px);}40%{transform:translateX(7px);}60%{transform:translateX(-5px);}80%{transform:translateX(5px);}}
+.tip.error{color:#ff9a8a;}
+.chip-label{
+  font-size:12px;letter-spacing:.14em;color:rgba(246,213,139,.72);
+  margin:2px 0 -2px;
+}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 15px;}
+.chips:last-child{margin-bottom:22px;}
+.chips button{
+  padding:9px 16px;border-radius:999px;font-size:13.5px;letter-spacing:.05em;
+  color:var(--gold-light);border:1px solid var(--gold-line);
+  background:rgba(120,24,24,.3);transition:all .15s ease;
+}
+.chips button:active,.chips button.picked{
+  background:linear-gradient(180deg,var(--gold),var(--gold-deep));color:#4a1206;border-color:transparent;
+  transform:scale(.95);font-weight:700;
+}
+
+/* ============ 结果屏 ============ */
+.wish-screen{align-items:center;}
+.rel-badge{
+  display:inline-block;padding:6px 18px;border-radius:999px;
+  font-size:12.5px;letter-spacing:.22em;text-indent:.22em;color:var(--gold);
+  border:1px solid var(--gold-line);background:rgba(120,24,24,.4);margin-bottom:20px;
+}
+.wish-card{
+  position:relative;width:100%;
+  background:linear-gradient(165deg,rgba(104,18,18,.85) 0%,rgba(58,8,8,.92) 100%);
+  border:1px solid var(--gold-line);border-radius:20px;
+  padding:38px 26px 24px;
+  box-shadow:0 18px 50px rgba(0,0,0,.45),0 0 44px rgba(232,182,76,.16),inset 0 0 36px rgba(232,182,76,.07);
+  backdrop-filter:blur(8px);
+}
+.wish-card::before,.wish-card::after{
+  content:"";position:absolute;width:22px;height:22px;pointer-events:none;
+  border:1.5px solid var(--gold);opacity:.75;
+}
+.wish-card::before{top:10px;left:10px;border-right:none;border-bottom:none;border-radius:6px 0 0 0;}
+.wish-card::after{bottom:10px;right:10px;border-left:none;border-top:none;border-radius:0 0 6px 0;}
+.seal{
+  position:absolute;top:-21px;left:50%;transform:translateX(-50%) rotate(-4deg);
+  width:44px;height:44px;border-radius:10px;
+  background:linear-gradient(145deg,#e0483a,#a31616);
+  border:1.5px solid var(--gold);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--serif);font-weight:900;font-size:24px;color:var(--gold-light);
+  box-shadow:0 6px 16px rgba(0,0,0,.4);
+}
+.wish-text{
+  font-family:var(--serif);font-size:clamp(16.5px,4.4vw,18.5px);line-height:2.05;
+  color:var(--ink);letter-spacing:.03em;text-align:justify;
+  min-height:7.4em;transition:opacity .22s ease;
+}
+.wish-sign{
+  margin-top:20px;text-align:right;font-family:var(--serif);
+  font-size:15px;color:var(--gold);letter-spacing:.12em;
+}
+.wish-note{
+  margin-top:14px;font-size:12px;line-height:1.7;color:var(--ink-dim);text-align:center;min-height:1.2em;
+}
+.wish-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin-top:22px;width:100%;}
+.wish-actions .btn-ghost{flex:0 1 auto;padding:10px 15px;font-size:13px;}
+.wish-screen .tip{margin-top:14px;}
+
+/* 烟花联动的顶部祝福短语（单条队列，避开祝福卡片） */
+#phrase-float{
+  position:fixed;left:50%;top:calc(15px + env(safe-area-inset-top));
+  transform:translateX(-50%) translateY(-8px) scale(.96);
+  z-index:8;pointer-events:none;width:max-content;max-width:62%;
+  text-align:center;font-family:var(--serif);font-weight:900;
+  font-size:clamp(17px,5vw,22px);letter-spacing:.14em;text-indent:.14em;
+  color:var(--gold-light);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  text-shadow:0 0 18px rgba(232,182,76,.8),0 2px 8px rgba(90,10,0,.95);
+  opacity:0;transition:opacity .32s ease,transform .32s cubic-bezier(.22,.8,.32,1);
+}
+#phrase-float.show{opacity:1;transform:translateX(-50%) translateY(0) scale(1);}
+@media (max-width:380px){#phrase-float{max-width:52%;font-size:16px;}}
+
+/* ============ 新年签弹窗 ============ */
+.fortune-mask{
+  position:fixed;inset:0;z-index:40;padding:28px;
+  background:rgba(20,2,2,.74);backdrop-filter:blur(6px);
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;visibility:hidden;transition:opacity .3s ease,visibility .3s;
+}
+.fortune-mask.show{opacity:1;visibility:visible;}
+.fortune-box{
+  position:relative;width:100%;max-width:360px;
+  background:linear-gradient(170deg,#8a1a1a 0%,#4a0a0a 100%);
+  border:1px solid var(--gold-line);border-radius:22px;
+  padding:32px 26px 24px;text-align:center;
+  box-shadow:0 24px 60px rgba(0,0,0,.55),0 0 50px rgba(232,182,76,.2);
+  transform:translateY(18px) scale(.96);transition:transform .35s cubic-bezier(.22,.8,.32,1);
+}
+.fortune-mask.show .fortune-box{transform:translateY(0) scale(1);}
+.fortune-box.pop{animation:fortunePop .4s cubic-bezier(.22,.8,.32,1);}
+@keyframes fortunePop{0%{transform:scale(.94);}55%{transform:scale(1.03);}100%{transform:scale(1);}}
+.fortune-close{
+  position:absolute;top:8px;right:14px;font-size:26px;line-height:1;
+  color:rgba(246,213,139,.7);padding:4px;
+}
+.fortune-no{font-size:12px;letter-spacing:.32em;text-indent:.32em;color:var(--gold);margin-bottom:14px;}
+.fortune-level{
+  display:inline-block;border:1px solid var(--gold-line);border-radius:6px;
+  padding:3px 14px;font-family:var(--serif);font-size:13px;letter-spacing:.24em;text-indent:.24em;
+  color:var(--gold-light);background:rgba(40,4,4,.4);
+}
+.fortune-title{
+  font-family:var(--serif);font-weight:900;font-size:clamp(30px,8vw,36px);letter-spacing:.14em;text-indent:.14em;
+  margin:16px 0 14px;
+  background:linear-gradient(180deg,#fff6d8,var(--gold) 55%,var(--gold-deep));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.fortune-line{height:1px;background:linear-gradient(90deg,transparent,var(--gold-line),transparent);margin-bottom:16px;}
+.fortune-text{
+  font-family:var(--serif);font-size:15.5px;line-height:2.05;color:var(--ink);text-align:justify;
+}
+.fortune-actions{display:flex;gap:10px;margin-top:24px;}
+.fortune-actions .btn-primary{flex:1;padding:12px 16px;font-size:15px;}
+.fortune-actions .btn-ghost{flex:0 0 auto;}
+
+/* ============ 音效按钮 / Toast ============ */
+#sound-toggle{
+  position:fixed;top:max(14px,env(safe-area-inset-top));right:14px;z-index:20;
+  width:40px;height:40px;border-radius:50%;font-size:17px;
+  background:rgba(60,10,10,.6);border:1px solid var(--gold-line);
+  backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;
+}
+#toast{
+  position:fixed;left:50%;bottom:calc(40px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(16px);
+  z-index:50;max-width:86%;padding:12px 20px;border-radius:999px;
+  background:rgba(30,4,4,.92);border:1px solid var(--gold-line);
+  color:var(--gold-light);font-size:13px;line-height:1.6;text-align:center;
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;
+  box-shadow:0 10px 30px rgba(0,0,0,.5);
+}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+@media (prefers-reduced-motion:reduce){
+  .lantern,.dust span,.cover h1{animation:none !important;}
+  .screen.active{animation:none;}
+  .fortune-box{transition:none;}
+}
+</style>
+</head>
+<body>
+
+<canvas id="fw"></canvas>
+<div class="dust" id="dust"></div>
+
+<!-- 灯笼 -->
+<div class="lantern lantern-left" aria-hidden="true">
+  <div class="rope"></div><div class="cap"></div>
+  <div class="lbody">元</div>
+  <div class="cap"></div><div class="tassel"></div>
+</div>
+<div class="lantern lantern-right" aria-hidden="true">
+  <div class="rope"></div><div class="cap"></div>
+  <div class="lbody">旦</div>
+  <div class="cap"></div><div class="tassel"></div>
+</div>
+
+<button id="sound-toggle" aria-label="音乐与音效开关">🔇</button>
+
+<main id="app">
+
+  <!-- ===== 视图 1：封面 ===== -->
+  <section class="screen cover active" id="screen-cover">
+    <p class="en">HAPPY NEW YEAR · 2027</p>
+    <h1>元旦快乐<span class="small">新 年 安 康</span></h1>
+    <div class="divider" aria-hidden="true">❖</div>
+    <button class="btn-primary" id="btn-enter">轻触开启祝福</button>
+    <p class="tip">轻触开启，有新年音乐和烟花 🎆<br>还可以告诉我，你是我的谁</p>
+  </section>
+
+  <!-- ===== 视图 2：输入称呼与关系 ===== -->
+  <section class="screen input-screen" id="screen-input">
+    <h2 class="h2">先告诉我，你是谁？</h2>
+    <p class="h2-sub">不同的关系，有不同的烟花、新年签和心里话</p>
+
+    <div class="field">
+      <label for="input-name">怎么称呼你（可不填）</label>
+      <input id="input-name" type="text" maxlength="12" placeholder="你的名字或昵称" autocomplete="off">
+    </div>
+
+    <div class="field">
+      <label for="input-rel">你和许雨嘉的关系是？</label>
+      <input id="input-rel" type="text" maxlength="20" placeholder="比如：好兄弟、我姐、导员、同桌…" autocomplete="off">
+    </div>
+
+    <button class="btn-primary" id="btn-submit">生成我的专属祝福</button>
+    <p class="tip" id="rel-tip">填好后点按钮，或直接按回车</p>
+  </section>
+
+  <!-- ===== 视图 3：祝福结果 ===== -->
+  <section class="screen wish-screen" id="screen-wish">
+    <span class="rel-badge" id="wish-badge">致 · 老朋友</span>
+    <div class="wish-card">
+      <div class="seal">福</div>
+      <p class="wish-text" id="wish-text"></p>
+      <p class="wish-sign">—— 许雨嘉</p>
+    </div>
+    <p class="wish-note" id="wish-note"></p>
+    <div class="wish-actions">
+      <button class="btn-ghost" id="btn-change">换一句</button>
+      <button class="btn-ghost" id="btn-fortune">抽新年签</button>
+      <button class="btn-ghost" id="btn-replay">重选关系</button>
+      <button class="btn-ghost" id="btn-share">分享</button>
+    </div>
+    <p class="tip">点击屏幕空白处，为你再放一朵烟花</p>
+  </section>
+
+</main>
+
+<!-- ===== 新年签弹窗 ===== -->
+<div class="fortune-mask" id="fortune-mask" role="dialog" aria-modal="true">
+  <div class="fortune-box" id="fortune-box">
+    <button class="fortune-close" id="fortune-close" aria-label="关闭">×</button>
+    <p class="fortune-no" id="fortune-no">第 一 签</p>
+    <span class="fortune-level" id="fortune-level">上上签</span>
+    <p class="fortune-title" id="fortune-title">万事胜意</p>
+    <div class="fortune-line"></div>
+    <p class="fortune-text" id="fortune-text"></p>
+    <div class="fortune-actions">
+      <button class="btn-primary" id="fortune-again">再抽一支</button>
+      <button class="btn-ghost" id="fortune-ok">收下</button>
+    </div>
+  </div>
+</div>
+
+<div id="phrase-float" aria-live="polite"></div>
+<div id="toast"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* =========================================================
+   * 一、关系词库与祝福文案
+   * ========================================================= */
+  var RELATIONS = {
+    crush:{
+      badge:"致 · 特别的你",
+      defaultName:"特别的你",
+      shape:"heart",
+      palette:["#ff8fb3","#ff5c8a","#ffd1e0","#ff9ebb","#fff0f5"],
+      keys:["暗恋的人","暗恋","喜欢的人","心动的人","crush","对象","男朋友","男友","男票",
+            "老公","老婆","宝宝","宝贝","亲爱的","心上人","暧昧对象","爱人","另一半","男神","女神","表白对象","脱单"],
+      texts:[
+        "{name}，元旦快乐。烟花再灿烂，也不及你眼里的光。2027 年，想把更多的温柔和偏爱留给你。",
+        "{name}，跨年的烟花会落幕，但我想陪你的心不会。新的一年，愿我们一起去看更多风景。",
+        "很高兴在旧年遇见你，也想在新年继续靠近你。{name}，愿你被世界温柔以待，而我想做那个一直对你好的人。",
+        "新年的第一朵烟花升起时，我许的愿望和你有关。{name}，元旦快乐，来日方长。"
+      ]
+    },
+    dream:{
+      badge:"致 · 梦里的那个人",
+      defaultName:"那个人",
+      shape:"heart",
+      palette:["#ff8fb3","#ff5c8a","#ffd1e0","#ff9ebb","#fff0f5"],
+      keys:["女朋友","女友","女票","老婆","媳妇","太太","未婚妻","未婚夫","对象","相亲对象",
+            "暗恋的人","暗恋","喜欢的人","心动的人","crush","表白对象",
+            "男朋友","男友","男票","老公","宝宝","宝贝","亲爱的","心上人",
+            "暧昧对象","爱人","另一半","男神","女神","脱单"],
+      texts:[
+        "快重选吧，{name}还只出现在我的梦里。烟花是真的，祝福是真的，只是这段缘分暂时还没加载出来。",
+        "系统提示：你选择的身份「{name}」暂未实装，许雨嘉的感情线仍在梦里加载。请换个关系，重新选择～",
+        "这个位置目前只有梦里有人。要不重选一个真实身份？朋友、同学、家人，我的祝福都认真准备好了。",
+        "新年愿望加一：把梦里的{name}变成现实。不过现在，还是先请你重选个关系，让我把对应的祝福送给你。"
+      ]
+    },
+    teacher:{
+      badge:"致 · 老师",
+      defaultName:"老师",
+      shape:"willow",
+      palette:["#f6d58b","#e8b64c","#fff6dd","#d9a944","#ffe9ad"],
+      keys:["老师","恩师","导员","辅导员","教授","副教授","导师","班主任","讲师","教练","师傅","研究生导师"],
+      texts:[
+        "{name}，元旦快乐！感谢您一直以来的教导与耐心，祝您新的一年身体健康、工作顺遂、桃李满天下。",
+        "教诲如灯，感念于心。愿{name}在 2027 年工作顺心、生活舒心，万事皆如意。",
+        "老师，新年好。谢谢您的指点和包容，学生一直记在心里。祝您新岁安康，阖家幸福，岁岁顺遂。",
+        "愿新的一年，您的课堂依旧闪闪发光，每份付出都有回响；忙碌之余，也有充足的休息与欢喜。{name}，元旦快乐！"
+      ]
+    },
+    classmate:{
+      badge:"致 · 同窗",
+      defaultName:"同学",
+      shape:"star",
+      palette:["#ffd66b","#ff9f43","#fff3d6","#f6c453","#9fd8ff"],
+      keys:["舍友","室友","同学","小学同学","初中同学","高中同学","大学同学",
+            "学长","学姐","师兄","师姐","学弟","学妹","师弟","师妹",
+            "校友","班长","团支书","同桌","同门","同班同学","班委","课题组成员","室友们"],
+      texts:[
+        "{name}，元旦快乐！愿新的一年绩点走高、offer 到手、前程开阔，所有努力都有回响，我们高处相见。",
+        "祝你 2027：考试不挂、烦恼变少、灵感不断，奖学金和好运一起到账。元旦快乐，{name}！",
+        "并肩赶路的日子值得记住。愿{name}在新的一年学有所成、松弛有度，想去的方向都能抵达。",
+        "新年伊始，愿我们都能在自己的节奏里稳步向前：想做的事都顺利，付出的努力都有回音，焦虑少一点，睡眠多一点。元旦快乐。"
+      ]
+    },
+    friend:{
+      badge:"致 · 好朋友",
+      defaultName:"老朋友",
+      shape:"circle",
+      palette:["#ff5d5d","#ffd166","#7bdff2","#c792ea","#ffffff","#ff9f43"],
+      keys:["好朋友","朋友","兄弟","哥们","闺蜜","老铁","姐妹","伙计","搭子","饭搭子","同事",
+            "死党","好友","基友","损友","老友","发小","网友","知己","挚友","兄弟姐妹们",
+            "游戏好友","游戏搭子","开黑队友","开黑好友","队友","双排好友","电竞搭子"],
+      texts:[
+        "{name}，元旦快乐！愿新的一年我们继续一起犯傻、一起赶路，饭搭子不散场，烦恼都靠边站。",
+        "祝你 2027：熬夜不秃头，奶茶不长胖，ddl 都赶得上，真心喜欢的事都有回响。元旦快乐，{name}。",
+        "老朋友，新年好。愿你兜里有钱、身边有人、心里有光，日子过得比烟花还热闹。",
+        "旧年的吐槽就留在旧年吧。新的一年，愿{name}想做的都如愿，想见的都见面，我们的友谊继续在线。"
+      ]
+    },
+    family:{
+      badge:"致 · 家人",
+      defaultName:"亲爱的家人",
+      shape:"ring",
+      palette:["#ffd66b","#ffb347","#ff6b4a","#fff1c1","#e8b64c"],
+      keys:["父亲","母亲","爸爸","妈妈","老爸","老妈","爸","妈","父母","爸妈","爹妈","爹娘",
+            "爷爷","奶奶","外公","外婆","姥爷","姥姥",
+            "哥哥","姐姐","弟弟","妹妹","表哥","表姐","表弟","表妹","哥","姐","弟","妹",
+            "舅舅","舅妈","姑父","姑姑","叔叔","阿姨","姨夫","伯父","伯母","舅","叔","姑","姨",
+            "侄子","侄女","外甥","外甥女","家人","亲人","亲戚","长辈","家属","家里人"],
+      texts:[
+        "{name}，元旦快乐。愿新的一年家人常伴、灯火可亲，长辈身体康健，我们团聚的时刻再多一点。",
+        "世界再大，有家的地方最暖。{name}，愿你新岁平安喜乐、诸事顺遂，年年都有团圆时。",
+        "{name}，又长大一岁，更明白家人的分量。谢谢你一直以来的牵挂，祝你元旦快乐，新的一年健康、安心、常欢喜。",
+        "愿 2027 年的好运气，先从照顾好自己开始：饭吃得香，觉睡得稳，烦心事少一点，笑容多一点。元旦快乐，{name}。"
+      ]
+    },
+    stranger:{
+      badge:"致 · 陌生的朋友",
+      defaultName:"陌生人",
+      shape:"ring",
+      palette:["#e8e4d8","#c9d6df","#f6d58b","#fff6e6","#d8c7a3"],
+      keys:["陌生人","路人","点头之交","刚认识","不太熟","不熟的人","普通朋友"],
+      texts:[
+        "{name}，虽然我们还不太熟悉，但在新年的第一天，也想认真祝你平安顺遂、万事顺心。",
+        "相遇本身就是一种缘分。愿新的一年对你温柔以待，{name}，元旦快乐。",
+        "也许我们只是点头之交，但祝福不分亲疏。愿你在 2027 年前路有光、日子有暖。",
+        "新的一年，愿你被善意环绕，也愿我们有机会慢慢熟悉。元旦快乐，{name}。"
+      ]
+    },
+    self:{
+      badge:"致 · 许雨嘉",
+      defaultName:"雨嘉",
+      shape:"star",
+      palette:["#ffd66b","#ff9f43","#fff3d6","#f6c453","#ffb347"],
+      keys:["许雨嘉","雨嘉"],
+      texts:[
+        "{name}，元旦快乐。这一年你在学业和热爱上都拼尽了全力，愿 2027 年的每份坚持都有回响，也别忘了多跑步、睡好觉、回家吃饭。",
+        "新的一年，愿{name}少一点内耗、多一点松弛：手头的事都顺顺利利，想去的方向都能抵达。",
+        "{name}，你已经走了很远的路，不必总跟别人比。2027，愿你更勇敢、更自由，也更懂得照顾自己。",
+        "愿新岁的{name}心中有热爱、长跑有清风、身边有好友、家中有暖灯。元旦快乐，万事顺意。"
+      ]
+    },
+    normal:{
+      badge:"致 · 老朋友",
+      defaultName:"朋友",
+      shape:"circle",
+      palette:["#ffd66b","#ff6b4a","#e8b64c","#fff1c1","#ff3b3b"],
+      keys:[],
+      texts:[
+        "{name}，元旦快乐！愿新的一年日子有盼头、忙碌有收获，想见的人都能见，想做的事都能成。",
+        "愿 2027 对你温柔一点：惊喜多一点，遗憾少一点，钱包和心情都鼓一点。{name}，新年快乐。",
+        "旧年翻篇，新年开场。愿你带着满格的好运气走进 2027，所念皆如愿，所行皆坦途。",
+        "新年好呀，{name}。愿这一年的你勇敢、自由、被爱，每一份认真都不被辜负。"
+      ]
+    }
+  };
+  /* 匹配优先级：梦里感情彩蛋 > 许雨嘉本人 > 老师 > 同学 > 陌生人 > 朋友 > 家人
+     （恋爱类称呼统一进 dream；避免“女朋友”被“朋友”、“师姐”被“姐”抢先命中；
+      实际取全局最长命中词，顺序仅在等长时生效） */
+  var MATCH_ORDER = ["dream","self","teacher","classmate","stranger","friend","family"];
+
+  /* 细分身份专属文案：命中具体称谓时优先使用，烟花主题仍归属对应大类 */
+  var SPECIFIC_GROUPS = [
+    {name:"parent", bucket:"family", badge:"致 · 爸爸妈妈",
+     keys:["父亲","母亲","爸爸","妈妈","老爸","老妈","爸","妈","父母","爸妈"],
+     texts:[
+       "{name}，元旦快乐。这一年您辛苦了，愿您身体硬朗、少些操劳，新的一年换我多照顾您。",
+       "从前您为我遮风挡雨，往后我想成为您的依靠。{name}，祝您新岁平安健康、笑口常开。",
+       "离家越久，越想念您做的饭菜和那句唠叨。{name}，元旦快乐，等我回家过年。"
+     ]},
+    {name:"seniorSibling", bucket:"family", badge:"致 · 哥哥姐姐",
+     keys:["哥哥","姐姐","老哥","老姐","表哥","表姐","堂哥","堂姐","哥","姐"],
+     texts:[
+       "{name}，元旦快乐！从小一起长大，吵过闹过也最挺彼此。知道你已经在为工作和生活奔波，新的一年愿你工作顺手、少点加班，付出都有回报，回家咱们继续唠嗑。",
+       "新年好呀，{name}。谢谢你一直以来的照顾和谦让。愿你 2027 年工作有奔头、生活有甜头，身体康健、兜里有余钱，所求皆如愿。",
+       "又一起走过一年。愿新的一年{name}烦恼少一点、好运多一点，下班有热饭、周末有闲情，想去的地方都能抵达，我们常见面。"
+     ]},
+    {name:"juniorSibling", bucket:"family", badge:"致 · 弟弟妹妹",
+     keys:["弟弟","妹妹","表弟","表妹","堂弟","堂妹","弟","妹"],
+     texts:[
+       "{name}，元旦快乐！新的一年愿你学业进步、天天开心，少点烦恼、多点热爱，慢慢长成自己喜欢的样子。",
+       "新年好呀，{name}。愿你 2027 年成绩往上走、快乐往心里留，被温柔以待，也敢去尝试新鲜事。",
+       "又长大一岁啦。愿{name}眼里有光、心中有梦，学习和生活都顺顺利利，放假回家咱们一起玩。"
+     ]},
+    {name:"elder", bucket:"family", badge:"致 · 长辈",
+     keys:["舅舅","舅妈","姑父","姑姑","叔叔","阿姨","姨夫","伯父","伯母",
+            "爷爷","奶奶","外公","外婆","姥爷","姥姥","舅","叔","姑","姨"],
+     texts:[
+       "{name}，元旦快乐！感谢您一直以来的关心和疼爱，祝您新的一年身体硬朗、笑口常开、阖家幸福。",
+       "新年好，{name}。愿您岁岁平安、事事顺心，日子过得热闹又舒坦，晚辈有空就去看您。",
+       "值此新年，愿{name}福寿安康、万事顺遂，全家团团圆圆，暖意常在。"
+     ]},
+    {name:"mentor", bucket:"teacher", badge:"致 · 恩师",
+     keys:["恩师"],
+     texts:[
+       "{name}，元旦快乐！师恩难忘，感谢您的悉心指导与包容。祝您新的一年身体康健、万事顺遂、桃李满天下。",
+       "能成为您的学生，是我的幸运。愿新岁的您万事顺意，工作再忙，也别忘了好好休息。"
+     ]},
+    {name:"senior", bucket:"classmate", badge:"致 · 学长学姐",
+     keys:["学长","学姐","师兄","师姐"],
+     texts:[
+       "{name}，元旦快乐！谢谢你一直以来的帮忙和带飞，愿你新的一年升学、求职或工作都顺利，前程似锦。",
+       "承蒙照顾，让我少走了很多弯路。祝{name}在 2027 年 offer 拿到手软，前路坦荡，我们高处相见。"
+     ]},
+    {name:"roommate", bucket:"classmate", badge:"致 · 舍友",
+     keys:["舍友","室友"],
+     texts:[
+       "{name}，元旦快乐！谢谢宿舍里的互相带饭、占座和深夜聊天，新的一年我们继续并肩，寝室欢乐永不打烊。",
+       "愿新的一年宿舍不断电、热水常供应、ddl 都能过，我们的友谊和睡眠一样充足。元旦快乐！"
+     ]},
+    {name:"oldClassmate", bucket:"classmate", badge:"致 · 老同学",
+     keys:["小学同学","初中同学","高中同学","大学同学","老同学","小学同桌","初中同桌","高中同桌"],
+     texts:[
+       "{name}，元旦快乐！一起上过的课、赶过的作业和操场边的风，我到现在都还记得。愿你 2027 年顺遂如意，有空常联系，找机会聚一聚。",
+       "新年好呀，老同窗。哪怕很久没见，一想起一起读书的日子还是觉得亲切。愿新的一年你学业、工作都顺利，我们常见面。",
+       "愿 2027 年的我们在各自的路上越走越好，下次见面还能像从前一样聊个没完。{name}，元旦快乐！"
+     ]},
+    {name:"gameBuddy", bucket:"friend", badge:"致 · 游戏搭子",
+     keys:["游戏好友","游戏搭子","开黑队友","开黑好友","队友","双排好友","电竞搭子"],
+     texts:[
+       "{name}，元旦快乐！新的一年愿你把把连胜、抽卡不歪、把把都有神仙队友，网速拉满、快乐上分，烦恼全部掉线。",
+       "谢谢过去一年的并肩开黑、互相带飞和偶尔互坑。2027 年愿我们依旧有空一起玩，也愿你游戏里好运、生活里顺意。元旦快乐！"
+     ]},
+    {name:"secretCrush", bucket:"crush", badge:"致 · 暗恋的你",
+     keys:["暗恋"],
+     texts:[
+       "{name}，元旦快乐。有些话还没说出口，就先让烟花替我问声好。愿你新的一年平安喜乐，也愿我们能慢慢靠近。",
+       "很高兴在这一年遇见你。新的一年，愿你眼里有光、心中有暖，而我想继续做那个默默对你好的人。",
+       "跨年的烟花很亮，而我最先想起的人是你。新年快乐，来日方长。"
+     ]}
+  ];
+
+  /* 烟花吉字、字符雨与新年签 */
+  var THEME_EXTRA = {
+    crush:{
+      words:["喜","甜","恋","心安"],
+      fortunes:[
+        {l:"上上签",t:"两心相悦",d:"你想念的人也在想念你。新年的烟花下，会有靠近的勇气，也会有温柔的回应。"},
+        {l:"大吉签",t:"甜意渐浓",d:"暧昧会有答案，喜欢会有回响。新的一年，有人把你放在心上，也愿意把偏爱都给你。"},
+        {l:"上吉签",t:"良缘可期",d:"不必慌张，不必将就，对的人正带着真诚向你走来，你们会在刚刚好的时候相遇。"},
+        {l:"大吉签",t:"被爱包围",d:"你值得所有温柔与偏爱。新的一年，爱与惊喜都会如约而至，日子甜得像糖。"}
+      ]
+    },
+    dream:{
+      words:["梦","醒","桃花","随缘"],
+      fortunes:[
+        {l:"梦里限定",t:"缘分加载中",d:"「恋爱」相关功能暂未实装，预计上线时间：随缘。建议先体验「朋友」「同学」「家人」等已有身份。"},
+        {l:"上上签·做梦版",t:"梦里啥都有",d:"今夜梦里有烟花、有团圆，也有那个她。醒来好好生活，该来的都在路上。"},
+        {l:"继续加油签",t:"先爱自己",d:"桃花暂时没开，但学业、生活和长跑都在慢慢变好。把自己过好，其他的交给时间。"}
+      ]
+    },
+    teacher:{
+      words:["恩","康","顺","安"],
+      fortunes:[
+        {l:"上上签",t:"桃李芬芳",d:"教诲有回响，学生有出息。您的付出会在新的一年结出硕果，被更多人记得和感激。"},
+        {l:"大吉签",t:"身体安康",d:"忙碌有度，休息有时。愿您睡得安稳、笑得舒展，健康是新一年最好的礼物。"},
+        {l:"上吉签",t:"万事顺意",d:"工作顺遂，生活舒心，所愿皆成，所行皆坦途，平凡的日子里常有小欢喜。"},
+        {l:"大吉签",t:"春晖四方",d:"您点亮的灯，会照亮很多人的路。新岁愿敬意与温柔常伴您左右，阖家幸福。"}
+      ]
+    },
+    classmate:{
+      words:["过","赢","优","上岸"],
+      fortunes:[
+        {l:"上上签",t:"学业有成",d:"笔锋所至，心之所向。新一年的努力，都会变成成绩单和录取通知上的惊喜。"},
+        {l:"大吉签",t:"逢考必过",d:"复习的都考，蒙的都对，ddl 前思路泉涌。奖学金、offer 和好运一起到账。"},
+        {l:"上吉签",t:"万事顺遂",d:"日子越过越有奔头，每份努力都有回响，惊喜常在，平安和好运一路相随。"},
+        {l:"大吉签",t:"前程似锦",d:"你走过的每一步都算数。高处相见时，我们都已成为更厉害、也更从容的人。"}
+      ]
+    },
+    friend:{
+      words:["乐","嗨","富","顺"],
+      fortunes:[
+        {l:"上上签",t:"友谊长存",d:"一起犯傻的人还在身边。新的一年饭局不断、快乐不减，彼此的婚礼和巅峰都不会缺席。"},
+        {l:"大吉签",t:"财运亨通",d:"钱包渐鼓，好运渐浓，搞钱路上总有朋友搭把手，想买的东西都能轻松拿下。"},
+        {l:"上吉签",t:"心想事成",d:"旧年的遗憾会成为新年的惊喜。你期待的事正在赶来，再坚持一下下。"},
+        {l:"大吉签",t:"自在如风",d:"不必讨好谁，不必追赶谁。按自己的节奏，活得热闹、自由、理直气壮。"}
+      ]
+    },
+    family:{
+      words:["福","安","康","团圆"],
+      fortunes:[
+        {l:"上上签",t:"阖家团圆",d:"旧岁的牵挂都有回响，新年的灯火为你而亮。多回家吃饭，爱你的人一直在身旁。"},
+        {l:"上吉签",t:"平安喜乐",d:"无病无灾，有说有笑，一家人整整齐齐，就是这一年最好的答案。"},
+        {l:"大吉签",t:"春晖满堂",d:"长辈安康，同辈和睦，家中喜事将近。记得把最好的脾气和最多的耐心，留给最亲的人。"},
+        {l:"上吉签",t:"归期可期",d:"想念的人不久就能见面，欠的那顿团圆饭，新年里会热气腾腾地补上。"}
+      ]
+    },
+    normal:{
+      words:["福","顺","喜","安"],
+      fortunes:[
+        {l:"上上签",t:"万事胜意",d:"比你期待的再好一点点，就是新一年的样子。所念皆如愿，所行皆坦途。"},
+        {l:"大吉签",t:"好运连连",d:"旧年翻篇，新年开挂。惊喜会藏在每个普通的日子里，等你拆开。"},
+        {l:"上吉签",t:"平安喜乐",d:"日子平淡是真，家人闲坐、灯火可亲，无灾无难，便是好年。"},
+        {l:"大吉签",t:"前程可待",d:"所有认真的付出都不会被辜负。你想要的未来，正在路上，也在你手里。"}
+      ]
+    },
+    stranger:{
+      words:["安","好","顺"],
+      fortunes:[
+        {l:"上吉签",t:"萍水相逢",d:"相逢即是有缘。愿新的一年有人对你伸出善意的手，也愿我们从陌生慢慢走向熟悉。"},
+        {l:"大吉签",t:"前路坦坦",d:"愿你被世界温柔以待，每一次相遇都带来好消息，2027 平安顺遂。"},
+        {l:"上上签",t:"各自发光",d:"即使交集不多，也愿你在自己的生活里闪闪发光，得偿所愿，前程明亮。"}
+      ]
+    },
+    self:{
+      words:["棒","发光","赢"],
+      fortunes:[
+        {l:"上上签",t:"你很棒",d:"这一年你扛过了很多，也成长了很多。新的一年，请继续相信自己，你比想象中更有力量。"},
+        {l:"大吉签",t:"苦尽甘来",d:"那些熬夜和坚持都在悄悄铺路。2027，会给你应得的回报，也会给你久违的松弛。"},
+        {l:"上吉签",t:"与己和解",d:"不必完美，也不必总在追赶。愿你接纳自己的节奏，睡得安稳，笑得真心，过得自在。"}
+      ]
+    }
+  };
+
+  /* 烟花爆炸后浮现的祝福短语（比单字更有“祝福感”），按身份主题切换 */
+  var BURST_PHRASES = {
+    dream:["梦里啥都有","快重选呀","缘分加载中","桃花在路上","先好好爱自己","早日脱单"],
+    self:["前程似锦","万事顺意","所愿皆成","长跑有清风","平安喜乐","未来可期"],
+    teacher:["桃李满天下","身体安康","万事顺意","师恩难忘","新春顺遂"],
+    classmate:["逢考必过","offer 到手","前程似锦","高处相见","友谊长存","未来可期"],
+    friend:["友谊长存","天天开心","暴富暴美","饭局不断","心想事成","好运连连"],
+    family:["阖家团圆","平安喜乐","身体健康","岁岁常欢","回家吃饭","温暖常伴"],
+    stranger:["平安顺遂","前路有光","新年快乐","万事顺心","各自发光"],
+    normal:["新年快乐","万事胜意","好运连连","平安喜乐","前程似锦","所念如愿"]
+  };
+  var PHRASE_MIN_GAP = 620;  /* 两次顶部祝福短语的最小间隔(ms)，节流防堆叠 */
+  var PHRASE_HOLD = 1500;    /* 单条短语停留时长(ms) */
+
+  function detectRelation(raw){
+    var s = (raw || "").trim().toLowerCase();
+    var fallback = {key:"normal", matched:false, empty:!s, word:null,
+                    pool:RELATIONS.normal.texts, badge:RELATIONS.normal.badge};
+    if(!s) return fallback;
+
+    /* 桶关键词：取最长命中词，避免“姐姐”只命中“姐”、“好朋友”只命中“朋友” */
+    var bestWord = null, bestKey = null;
+    MATCH_ORDER.forEach(function(key){
+      RELATIONS[key].keys.forEach(function(w){
+        var lw = w.toLowerCase();
+        if(s.indexOf(lw) !== -1 && (!bestWord || lw.length > bestWord.length)){
+          bestWord = w; bestKey = key;
+        }
+      });
+    });
+    if(!bestKey) return fallback;
+
+    var result = {
+      key:bestKey, matched:true, empty:false, word:bestWord,
+      pool:RELATIONS[bestKey].texts, badge:RELATIONS[bestKey].badge
+    };
+
+    /* 恋爱类统一为“梦里”彩蛋，不再被暗恋等细分文案覆盖 */
+    if(result.key==="dream") return result;
+
+    /* 细分文案：只在已确定的大类内匹配，并取最长称谓。
+       避免“师姐”被单字“姐”、“学弟”被“弟”等跨组误抢到兄弟姐妹文案。 */
+    var specGroup=null, specWord="";
+    for(var i=0;i<SPECIFIC_GROUPS.length;i++){
+      var g = SPECIFIC_GROUPS[i];
+      if(g.bucket !== result.key) continue;
+      for(var j=0;j<g.keys.length;j++){
+        var kw = g.keys[j].toLowerCase();
+        if(s.indexOf(kw) !== -1 && kw.length > specWord.length){
+          specWord = g.keys[j]; specGroup = g;
+        }
+      }
+    }
+    if(specGroup){
+      result.pool = specGroup.texts;
+      result.badge = specGroup.badge;
+      result.sub = specGroup.name;
+      if(specWord.length > (result.word||"").length) result.word = specWord;
+    }
+    return result;
+  }
+
+  /* 称呼规则：
+     - 长辈/老师/本人/彩蛋：以关系称谓为准，避免名字框误填成本人姓名造成错位；
+     - 同学/朋友等同辈：填写的昵称优先，其次命中的称谓，最后主题默认称呼。 */
+  function resolveDisplayName(name, detect){
+    var w = detect.word;
+    if(detect.key==="dream") return w || "那个人";
+    if(detect.key==="self") return w || "雨嘉";
+    if(detect.key==="family" || detect.key==="teacher"){
+      return w || name || RELATIONS[detect.key].defaultName;
+    }
+    if(name) return name;
+    if(w) return w;
+    return RELATIONS[detect.key].defaultName;
+  }
+
+  /* =========================================================
+   * 二、DOM 与屏幕路由
+   * ========================================================= */
+  var $ = function(id){ return document.getElementById(id); };
+  var screens = {
+    cover:$("screen-cover"), input:$("screen-input"), wish:$("screen-wish")
+  };
+  var currentScreen = "cover";
+  function go(name){
+    Object.keys(screens).forEach(function(k){
+      screens[k].classList.toggle("active", k===name);
+    });
+    currentScreen = name;
+    if(name!=="wish") hidePhrase();
+  }
+
+  var nameInput=$("input-name"), relInput=$("input-rel");
+  var wishBadge=$("wish-badge"), wishText=$("wish-text"), wishNote=$("wish-note");
+  var lastTextIndex=-1, currentKey="normal";
+  var currentPool=RELATIONS.normal.texts, currentName="朋友";
+
+  function pickFrom(arr){
+    if(arr.length===1) return arr[0];
+    var idx;
+    do{ idx=Math.floor(Math.random()*arr.length); }while(idx===lastTextIndex);
+    lastTextIndex=idx;
+    return arr[idx];
+  }
+
+  var sealEl = document.querySelector(".seal");
+  var changeBtn = $("btn-change");
+  function renderWish(name, detect){
+    currentKey = detect.key;
+    currentPool = detect.pool || RELATIONS[detect.key].texts;
+    currentName = resolveDisplayName(name, detect);
+    var badgeText;
+    if(detect.key==="dream"){
+      badgeText = detect.badge || "致 · 梦里的那个人";
+    }else if(detect.key==="self"){
+      badgeText = "致 · 许雨嘉";
+    }else if(detect.word){
+      badgeText = "致 · " + detect.word; /* 精确到父亲/母亲/姐姐/舅舅等具体称谓 */
+    }else{
+      badgeText = detect.badge || RELATIONS[detect.key].badge;
+    }
+    wishBadge.textContent = badgeText;
+    if(sealEl) sealEl.textContent = detect.key==="dream" ? "梦" : "福";
+    if(changeBtn) changeBtn.textContent = detect.key==="dream" ? "换个梦" : "换一句";
+    wishText.style.opacity = "0";
+    setTimeout(function(){
+      wishText.textContent = pickFrom(currentPool).replace(/\{name\}/g, currentName);
+      wishText.style.opacity = "1";
+    }, 180);
+    if(detect.key==="dream"){
+      wishNote.textContent = "（彩蛋：点「重选关系」，换个真实身份看祝福）";
+    }else if(!detect.empty && !detect.matched){
+      wishNote.textContent = "虽然没猜出我们的关系，但这份祝福是认真的 :)";
+    }else{
+      wishNote.textContent = "";
+    }
+  }
+
+  function showRelError(msg){
+    var t=document.getElementById("rel-tip");
+    if(t){ t.textContent=msg; t.classList.add("error"); }
+    relInput.classList.remove("shake");
+    void relInput.offsetWidth; /* 重置抖动动画 */
+    relInput.classList.add("shake");
+    try{ relInput.focus(); }catch(e){}
+  }
+  function clearRelError(){
+    var t=document.getElementById("rel-tip");
+    if(t){ t.textContent="填好后点按钮，或直接按回车"; t.classList.remove("error"); }
+    relInput.classList.remove("shake");
+  }
+
+  function submit(){
+    var name = nameInput.value.trim().slice(0,12);
+    var relRaw = relInput.value.trim().slice(0,20);
+    if(!relRaw){
+      showRelError("先告诉我，你和许雨嘉是什么关系呀");
+      return;
+    }
+    clearRelError();
+    var detect = detectRelation(relRaw);
+    renderWish(name, detect);
+    buildDust(detect.key);
+    go("wish");
+    celebrate(detect.key);
+  }
+
+  $("btn-enter").addEventListener("click", function(){
+    ensureAudio(); setSound(true);
+    go("input");
+    try{
+      var q = new URLSearchParams(location.search);
+      var n = q.get("n"), r = q.get("r");
+      if(n) nameInput.value = n.slice(0,12);
+      if(r){
+        /* 支持 ?r=family 英文主题，也支持 ?r=舅舅 任意中文称谓 */
+        var map = {family:"家人",friend:"好朋友",classmate:"同学",teacher:"老师",
+                   crush:"暗恋的人",stranger:"陌生人",self:"许雨嘉",normal:"朋友"};
+        relInput.value = map[r] || r;
+        submit();
+      }
+    }catch(e){/* URL 参数异常时忽略 */}
+  });
+
+  $("btn-submit").addEventListener("click", submit);
+  nameInput.addEventListener("keydown", function(e){ if(e.key==="Enter") relInput.focus(); });
+  relInput.addEventListener("keydown", function(e){ if(e.key==="Enter") submit(); });
+  relInput.addEventListener("input", function(){ if(relInput.value.trim()) clearRelError(); });
+
+  $("btn-change").addEventListener("click", function(){
+    wishText.style.opacity = "0";
+    setTimeout(function(){
+      wishText.textContent = pickFrom(currentPool).replace(/\{name\}/g, currentName);
+      wishText.style.opacity = "1";
+      var cfg = RELATIONS[currentKey];
+      burstAt(W/2 + (Math.random()-0.5)*W*0.4, H*0.3, cfg.palette, cfg.shape);
+      burstConfetti(24);
+    }, 220);
+  });
+
+  $("btn-replay").addEventListener("click", function(){
+    buildDust("gold");
+    if(currentKey==="dream"){
+      relInput.value="";
+      $("chips").querySelectorAll("button").forEach(function(b){ b.classList.remove("picked"); });
+      setTimeout(function(){ try{ relInput.focus(); }catch(e){} }, 380);
+    }
+    go("input");
+  });
+
+  /* 分享 */
+  var toastTimer=null;
+  function toast(msg){
+    var t=$("toast"); t.textContent=msg; t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){t.classList.remove("show");}, 2800);
+  }
+  function fallbackCopy(text){
+    var ta=document.createElement("textarea");
+    ta.value=text; ta.style.position="fixed"; ta.style.opacity="0";
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); toast("链接已复制，去朋友圈粘贴吧"); }
+    catch(e){ toast("请复制浏览器地址栏链接，分享给朋友"); }
+    document.body.removeChild(ta);
+  }
+  function copyLink(){
+    var url = location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        toast("链接已复制，去朋友圈或好友聊天里粘贴吧");
+      }).catch(function(){ fallbackCopy(url); });
+    }else{ fallbackCopy(url); }
+  }
+  $("btn-share").addEventListener("click", function(){
+    if(/MicroMessenger/i.test(navigator.userAgent)){
+      toast("请点右上角 ··· ，把页面分享到朋友圈或好友");
+      return;
+    }
+    var data = {title:"元旦快乐 · 2027", text:"我为你准备了一份新年烟花和祝福，点开看看吧", url:location.href};
+    if(navigator.share){ navigator.share(data).catch(function(){}); }
+    else{ copyLink(); }
+  });
+
+  /* =========================================================
+   * 三、漂浮金粉 / 关系字符雨
+   * ========================================================= */
+  var dustBox=$("dust");
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function buildDust(mode){
+    dustBox.innerHTML="";
+    var charMode = mode && mode!=="gold" && THEME_EXTRA[mode];
+    var n = reduceMotion ? 8 : (charMode ? 13 : 20);
+    var chars = charMode ? THEME_EXTRA[mode].words : null;
+    for(var i=0;i<n;i++){
+      var s=document.createElement("span");
+      if(charMode){
+        s.className="char";
+        s.textContent=chars[Math.floor(Math.random()*chars.length)];
+        s.style.fontSize=(13+Math.random()*13)+"px";
+      }else{
+        var size=2+Math.random()*4;
+        s.style.width=size+"px"; s.style.height=size+"px";
+      }
+      s.style.left=(Math.random()*100)+"%";
+      s.style.animationDuration=(9+Math.random()*10)+"s";
+      s.style.animationDelay=(-Math.random()*12)+"s";
+      dustBox.appendChild(s);
+    }
+  }
+  buildDust("gold");
+
+  /* =========================================================
+   * 四、Canvas 烟花 + 彩带 + 吉字
+   * ========================================================= */
+  var canvas=$("fw"), ctx=canvas.getContext("2d");
+  var W=0,H=0,DPR=1;
+
+  function resize(){
+    DPR = Math.min(window.devicePixelRatio||1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    canvas.width = W*DPR; canvas.height = H*DPR;
+    canvas.style.width = W+"px"; canvas.style.height = H+"px";
+    ctx.setTransform(DPR,0,0,DPR,0,0);
+  }
+  window.addEventListener("resize", resize);
+  resize();
+
+  var rockets=[], particles=[], confetti=[], textBursts=[];
+  var MAX_PARTICLES = reduceMotion ? 400 : 1200;
+  var MAX_CONFETTI = reduceMotion ? 90 : 220;
+
+  function rand(a,b){ return a+Math.random()*(b-a); }
+  function pick(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
+
+  function Rocket(tx, ty, palette, shape){
+    this.x = tx + rand(-30,30);
+    this.y = H + 8;
+    this.tx = tx; this.ty = ty;
+    var frames = rand(46,64);
+    this.vx = (tx-this.x)/frames;
+    this.vy = (ty-this.y)/frames;
+    this.palette=palette; this.shape=shape; this.dead=false;
+  }
+  Rocket.prototype.update = function(){
+    this.x += this.vx; this.y += this.vy;
+    if(this.y <= this.ty){ this.dead=true; explode(this.tx,this.ty,this.palette,this.shape); }
+  };
+  Rocket.prototype.draw = function(){
+    ctx.globalCompositeOperation="lighter";
+    ctx.strokeStyle="rgba(255,230,170,.9)";
+    ctx.lineWidth=2;
+    ctx.beginPath();
+    ctx.moveTo(this.x,this.y);
+    ctx.lineTo(this.x-this.vx*2.4, this.y-this.vy*2.4);
+    ctx.stroke();
+    ctx.globalAlpha=1;
+  };
+
+  function Particle(x,y,vx,vy,color,opt){
+    this.x=x; this.y=y; this.vx=vx; this.vy=vy;
+    this.color=color;
+    this.gravity=opt.gravity; this.friction=opt.friction;
+    this.decay=opt.decay; this.size=opt.size;
+    this.life=1; this.twinkle=!!opt.twinkle;
+  }
+  Particle.prototype.update = function(){
+    this.vx*=this.friction; this.vy*=this.friction;
+    this.vy+=this.gravity;
+    this.x+=this.vx; this.y+=this.vy;
+    this.life-=this.decay;
+  };
+  Particle.prototype.draw = function(){
+    var a = Math.max(this.life,0);
+    if(this.twinkle) a *= 0.55+0.45*Math.sin(this.life*26);
+    ctx.globalCompositeOperation="lighter";
+    ctx.globalAlpha=a;
+    ctx.strokeStyle=this.color;
+    ctx.lineWidth=this.size*Math.max(this.life,.2);
+    ctx.lineCap="round";
+    ctx.beginPath();
+    ctx.moveTo(this.x,this.y);
+    ctx.lineTo(this.x-this.vx*2.1, this.y-this.vy*2.1);
+    ctx.stroke();
+  };
+
+  /* 爆炸中心浮现的吉字 */
+  function TextBurst(x,y,text,color){
+    this.x=x; this.y=y; this.text=text; this.color=color; this.life=0; this.dead=false;
+  }
+  TextBurst.prototype.update = function(){
+    this.life += 0.0062; /* 约 2.7s 完整生命周期，停留更久便于读完 */
+    this.y -= 0.12;
+    if(this.life>=1) this.dead=true;
+  };
+  TextBurst.prototype.draw = function(){
+    var a;
+    if(this.life<0.15) a=this.life/0.15;
+    else if(this.life>0.78) a=Math.max((1-this.life)/0.22,0);
+    else a=1;
+    var len = this.text.length;
+    var size = len<=2 ? 32 : len<=4 ? 25 : len<=6 ? 20 : 17;
+    ctx.save();
+    ctx.globalAlpha=a;
+    ctx.font='900 '+size+'px "Noto Serif SC",STKaiti,KaiTi,serif';
+    ctx.textAlign="center"; ctx.textBaseline="middle";
+    ctx.lineJoin="round";
+    /* 深色描边打底，避免被密集烟花粒子淹没 */
+    ctx.lineWidth=5;
+    ctx.strokeStyle="rgba(42,8,8,.62)";
+    ctx.shadowColor="rgba(0,0,0,.4)"; ctx.shadowBlur=6;
+    ctx.strokeText(this.text,this.x,this.y);
+    ctx.shadowColor=this.color; ctx.shadowBlur=18;
+    ctx.fillStyle=this.color;
+    ctx.fillText(this.text,this.x,this.y);
+    ctx.restore();
+  };
+
+  /* 彩带 */
+  function Confetti(x,y,vx,vy,color,burst){
+    this.x=x; this.y=y; this.vx=vx; this.vy=vy; this.color=color; this.burst=burst;
+    this.w=rand(5,9); this.h=rand(7,13);
+    this.rot=rand(0,Math.PI*2); this.vr=rand(-.16,.16);
+    this.shape=Math.floor(rand(0,3));
+    this.wob=rand(0,Math.PI*2); this.ws=rand(.04,.09);
+    this.dead=false;
+  }
+  Confetti.prototype.update = function(){
+    this.wob+=this.ws;
+    this.vy += this.burst ? 0.12 : 0.05;
+    this.vx*=0.99;
+    this.x += this.vx + Math.sin(this.wob)*0.8;
+    this.y += this.vy;
+    this.rot += this.vr;
+    if(this.y>H+30) this.dead=true;
+  };
+  Confetti.prototype.draw = function(){
+    ctx.save();
+    ctx.translate(this.x,this.y);
+    ctx.rotate(this.rot);
+    ctx.fillStyle=this.color;
+    if(this.shape===0){
+      ctx.fillRect(-this.w/2,-this.h/2,this.w,this.h);
+    }else if(this.shape===1){
+      ctx.beginPath(); ctx.arc(0,0,this.w/2,0,Math.PI*2); ctx.fill();
+    }else{
+      ctx.beginPath();
+      ctx.moveTo(0,-this.h/2);
+      ctx.lineTo(this.w/2,this.h/2);
+      ctx.lineTo(-this.w/2,this.h/2);
+      ctx.closePath(); ctx.fill();
+    }
+    ctx.restore();
+  };
+
+  /* 顶部祝福短语队列：由烟花爆炸节流触发，单条、去重、淡入淡出，不遮挡卡片 */
+  var phraseTimer=null, lastPhraseAt=0, recentPhrases=[];
+  function hidePhrase(){
+    var el=document.getElementById("phrase-float");
+    if(el) el.classList.remove("show");
+    if(phraseTimer){ clearTimeout(phraseTimer); phraseTimer=null; }
+  }
+  function showPhrase(){
+    if(currentScreen!=="wish") return;
+    var el=document.getElementById("phrase-float");
+    if(!el) return;
+    var pool=BURST_PHRASES[currentKey]
+      || (THEME_EXTRA[currentKey] || THEME_EXTRA.normal).words || [];
+    if(!pool.length) return;
+    var cand=pool.filter(function(p){ return recentPhrases.indexOf(p)===-1; });
+    if(!cand.length) cand=pool.slice();
+    var text=cand[Math.floor(Math.random()*cand.length)];
+    recentPhrases.push(text);
+    if(recentPhrases.length>2) recentPhrases.shift();
+    el.textContent=text;
+    el.classList.remove("show");
+    void el.offsetWidth; /* 重置过渡，保证连续触发也有淡入 */
+    el.classList.add("show");
+    if(phraseTimer) clearTimeout(phraseTimer);
+    phraseTimer=setTimeout(function(){ el.classList.remove("show"); }, PHRASE_HOLD);
+  }
+  function maybePhraseOnBurst(x,y,palette){
+    if(currentScreen!=="wish") return;
+    var now=(window.performance && performance.now)?performance.now():Date.now();
+    if(now-lastPhraseAt<PHRASE_MIN_GAP) return; /* 节流，避免连炸时堆叠 */
+    if(Math.random()>0.9) return;               /* 爆炸后大概率出祝福字 */
+    var keyAt=currentKey;
+    var pool=BURST_PHRASES[keyAt]
+      || (THEME_EXTRA[keyAt] || THEME_EXTRA.normal).words || [];
+    if(!pool.length) return;
+    var cand=pool.filter(function(p){ return recentPhrases.indexOf(p)===-1; });
+    if(!cand.length) cand=pool.slice();
+    var text=cand[Math.floor(Math.random()*cand.length)];
+    recentPhrases.push(text);
+    if(recentPhrases.length>2) recentPhrases.shift();
+    lastPhraseAt=now;
+    var cx=Math.min(Math.max(x,W*0.2),W*0.8);
+    var yy=Math.min(Math.max(y,H*0.08),H*0.165); /* 限定在徽章/卡片上方的天空区 */
+    var col=pick(palette);
+    /* 等爆炸最密的粒子稍散，再让祝福字浮现，更像“炸完后出现”。
+       顶部天空带只够一行：新词出现时清掉旧词，单条轮换不重叠。 */
+    setTimeout(function(){
+      if(currentScreen!=="wish" || currentKey!==keyAt) return;
+      textBursts.length=0;
+      textBursts.push(new TextBurst(cx,yy,text,col));
+    },210);
+  }
+
+  var lastVibe=0;
+  function explode(x,y,palette,shape){
+    var count;
+    if(shape==="heart") count=reduceMotion?55:110;
+    else if(shape==="willow") count=reduceMotion?45:85;
+    else count=reduceMotion?50:95;
+
+    for(var i=0;i<count;i++){
+      var vx,vy,opt;
+      var color=pick(palette);
+      if(shape==="ring"){
+        var a=(i/count)*Math.PI*2, sp=rand(3.9,4.5);
+        vx=Math.cos(a)*sp; vy=Math.sin(a)*sp;
+        opt={gravity:.045,friction:.984,decay:rand(.008,.014),size:rand(1.6,2.6)};
+      }else if(shape==="heart"){
+        var t=(i/count)*Math.PI*2;
+        var hx=16*Math.pow(Math.sin(t),3);
+        var hy=-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t));
+        var s=.27*rand(.92,1.08);
+        vx=hx*s; vy=hy*s;
+        opt={gravity:.03,friction:.986,decay:rand(.007,.012),size:rand(1.6,2.5)};
+      }else if(shape==="star"){
+        var ang=Math.random()*Math.PI*2;
+        var m=.42+.58*Math.pow(Math.abs(Math.cos(2.5*ang)),.7);
+        var sp2=rand(3.2,4.6)*m;
+        vx=Math.cos(ang)*sp2; vy=Math.sin(ang)*sp2;
+        opt={gravity:.04,friction:.985,decay:rand(.008,.013),size:rand(1.5,2.5),twinkle:true};
+      }else if(shape==="willow"){
+        var a2=Math.random()*Math.PI*2, sp3=rand(.8,3.4);
+        vx=Math.cos(a2)*sp3; vy=Math.sin(a2)*sp3-0.6;
+        opt={gravity:.062,friction:.992,decay:rand(.005,.009),size:rand(1.4,2.2),twinkle:true};
+      }else{
+        var a3=Math.random()*Math.PI*2, sp4=rand(.8,5.2);
+        vx=Math.cos(a3)*sp4; vy=Math.sin(a3)*sp4;
+        opt={gravity:.045,friction:.984,decay:rand(.009,.016),size:rand(1.5,2.7)};
+      }
+      particles.push(new Particle(x,y,vx,vy,color,opt));
+    }
+    if(particles.length>MAX_PARTICLES) particles.splice(0, particles.length-MAX_PARTICLES);
+
+    /* 烟花爆炸时在顶部天空浮现祝福短语 */
+    maybePhraseOnBurst(x,y,palette);
+    playBoom();
+
+    /* 安卓轻微震动（iOS 不支持时静默） */
+    try{
+      if(navigator.vibrate && currentScreen==="wish"){
+        var now=performance.now();
+        if(now-lastVibe>300){ navigator.vibrate(18); lastVibe=now; }
+      }
+    }catch(e){}
+  }
+
+  function launch(tx,ty,palette,shape){
+    tx = tx==null ? rand(W*.15,W*.85) : tx;
+    ty = ty==null ? (currentScreen==="wish" ? rand(H*.08,H*.23) : rand(H*.16,H*.42)) : ty;
+    var cfg = RELATIONS[currentKey] || RELATIONS.normal;
+    palette = palette || cfg.palette;
+    shape = shape || cfg.shape;
+    rockets.push(new Rocket(tx,ty,palette,shape));
+  }
+  /* 供点击/换一句直接在指定位置爆炸 */
+  function burstAt(x,y,palette,shape){
+    explode(x,y,palette,shape);
+  }
+
+  function burstConfetti(power){
+    var palette = (RELATIONS[currentKey] || RELATIONS.normal).palette;
+    var topN = Math.floor((reduceMotion?34:80)*power);
+    for(var i=0;i<topN;i++){
+      confetti.push(new Confetti(
+        rand(0,W), rand(-H*.25,-10),
+        rand(-.6,.6), rand(1.4,3.4),
+        pick(palette), false
+      ));
+    }
+    var jetN = Math.floor((reduceMotion?14:36)*power);
+    for(var j=0;j<jetN;j++){
+      confetti.push(new Confetti(
+        W/2+rand(-50,50), H*.82,
+        rand(-7,7), rand(-13,-7),
+        pick(palette), true
+      ));
+    }
+    if(confetti.length>MAX_CONFETTI) confetti.splice(0, confetti.length-MAX_CONFETTI);
+  }
+
+  function celebrate(key){
+    textBursts.length=0; /* 切换身份时清掉上一轮残留的祝福字 */
+    var cfg = RELATIONS[key] || RELATIONS.normal;
+    var times = reduceMotion ? 2 : 6;
+    for(var i=0;i<times;i++){
+      (function(k){
+        setTimeout(function(){
+          launch(rand(W*.15,W*.85), rand(H*.08,H*.25), cfg.palette, cfg.shape);
+        }, k*260);
+      })(i);
+    }
+    burstConfetti(1);
+    playChime();
+  }
+
+  var lastAuto=0;
+  function autoInterval(){
+    if(currentScreen==="cover") return rand(900,1500);
+    if(currentScreen==="input") return rand(1500,2300);
+    return rand(700,1250);
+  }
+  function loop(ts){
+    requestAnimationFrame(loop);
+    ctx.clearRect(0,0,W,H);
+    ctx.globalAlpha=1;
+
+    var i;
+    for(i=rockets.length-1;i>=0;i--){
+      rockets[i].update();
+      if(rockets[i].dead) rockets.splice(i,1);
+      else rockets[i].draw();
+    }
+    for(i=particles.length-1;i>=0;i--){
+      var p=particles[i];
+      p.update(); p.draw();
+      if(p.life<=0 || p.y>H+30) particles.splice(i,1);
+    }
+    for(i=textBursts.length-1;i>=0;i--){
+      var tb=textBursts[i];
+      tb.update(); tb.draw();
+      if(tb.dead) textBursts.splice(i,1);
+    }
+    for(i=confetti.length-1;i>=0;i--){
+      var c=confetti[i];
+      c.update(); c.draw();
+      if(c.dead) confetti.splice(i,1);
+    }
+    ctx.globalAlpha=1;
+    ctx.globalCompositeOperation="source-over";
+
+    if(!document.hidden && ts-lastAuto > autoInterval()){
+      lastAuto=ts;
+      launch();
+    }
+  }
+  requestAnimationFrame(loop);
+
+  window.addEventListener("pointerdown", function(e){
+    if(e.target.closest("button,input,a,textarea,label,.fortune-box,.wish-card,.rel-badge,.wish-note")) return;
+    var cfg=RELATIONS[currentKey];
+    if(currentScreen==="wish"){
+      explode(e.clientX, e.clientY, cfg.palette, cfg.shape);
+    }else{
+      launch(e.clientX, Math.min(e.clientY, H*.5), cfg.palette, cfg.shape);
+    }
+  }, {passive:true});
+
+  /* =========================================================
+   * 五、新年签弹窗
+   * ========================================================= */
+  var fortuneMask=$("fortune-mask"), fortuneBox=$("fortune-box");
+  var fNo=$("fortune-no"), fLevel=$("fortune-level"),
+      fTitle=$("fortune-title"), fText=$("fortune-text");
+  var lastFortune=-1;
+
+  function openFortune(){
+    var arr=(THEME_EXTRA[currentKey] || THEME_EXTRA.normal).fortunes;
+    var idx;
+    do{ idx=Math.floor(Math.random()*arr.length); }while(idx===lastFortune && arr.length>1);
+    lastFortune=idx;
+    var f=arr[idx];
+    var no=Math.floor(rand(1,99));
+    fNo.textContent="第 "+no+" 签";
+    fLevel.textContent=f.l;
+    fTitle.textContent=f.t;
+    fText.textContent=f.d;
+    fortuneMask.classList.add("show");
+    fortuneBox.classList.remove("pop");
+    void fortuneBox.offsetWidth;
+    fortuneBox.classList.add("pop");
+    burstConfetti(.5);
+    playChime();
+  }
+  function closeFortune(){ fortuneMask.classList.remove("show"); }
+
+  $("btn-fortune").addEventListener("click", openFortune);
+  $("fortune-close").addEventListener("click", closeFortune);
+  $("fortune-ok").addEventListener("click", closeFortune);
+  $("fortune-again").addEventListener("click", openFortune);
+  fortuneMask.addEventListener("click", function(e){
+    if(e.target===fortuneMask) closeFortune();
+  });
+
+  /* =========================================================
+   * 六、WebAudio 音效（爆炸声 + 五声音阶庆祝音）
+   * ========================================================= */
+  var actx=null, soundOn=false, lastBoom=0;
+  function ensureAudio(){
+    if(actx) return;
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if(!AC) return;
+    try{ actx=new AC(); }catch(e){ actx=null; }
+  }
+  function setSound(on){
+    soundOn=on;
+    $("sound-toggle").textContent = on ? "🔊" : "🔇";
+    if(on && actx && actx.state==="suspended") actx.resume();
+    if(on){ startBGM(); }else{ stopBGM(); }
+  }
+  function tone(freq,dur,type,vol,when){
+    if(!actx) return;
+    var t=actx.currentTime+(when||0);
+    var osc=actx.createOscillator(), g=actx.createGain();
+    osc.type=type||"triangle"; osc.frequency.value=freq;
+    g.gain.setValueAtTime(vol||.1,t);
+    g.gain.exponentialRampToValueAtTime(.001,t+dur);
+    osc.connect(g); g.connect(actx.destination);
+    osc.start(t); osc.stop(t+dur+.02);
+  }
+  function playChime(){
+    if(!soundOn || !actx) return;
+    var notes=[523.25,587.33,659.25,783.99,880,1046.5];
+    notes.forEach(function(f,i){ tone(f,.55,"triangle",.09,i*.09); });
+  }
+  function playBoom(){
+    if(!soundOn || !actx) return;
+    var now=performance.now();
+    if(now-lastBoom<170) return;
+    lastBoom=now;
+    try{
+      var t=actx.currentTime, dur=.45;
+      var len=Math.floor(actx.sampleRate*dur);
+      var buffer=actx.createBuffer(1,len,actx.sampleRate);
+      var data=buffer.getChannelData(0);
+      for(var i=0;i<len;i++){
+        data[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.2);
+      }
+      var src=actx.createBufferSource(); src.buffer=buffer;
+      var filter=actx.createBiquadFilter();
+      filter.type="lowpass";
+      filter.frequency.setValueAtTime(750,t);
+      filter.frequency.exponentialRampToValueAtTime(110,t+dur);
+      var gain=actx.createGain();
+      gain.gain.setValueAtTime(.13,t);
+      gain.gain.exponentialRampToValueAtTime(.001,t+dur);
+      src.connect(filter); filter.connect(gain); gain.connect(actx.destination);
+      src.start(t);
+    }catch(e){}
+  }
+  $("sound-toggle").addEventListener("click", function(){
+    ensureAudio();
+    if(actx && actx.state==="suspended") actx.resume();
+    setSound(!soundOn);
+    if(soundOn){ setTimeout(playChime,30); }
+  });
+
+  /* =========================================================
+   * 七、八音盒背景音乐：《新年好》（传统旋律，WebAudio 合成循环，无音频文件）
+   * ========================================================= */
+  var NOTE_FREQ = {
+    B3:246.94, C4:261.63, D4:293.66, E4:329.63, F4:349.23,
+    G4:392.00, A4:440.00, B4:493.88, C5:523.25
+  };
+  /* [音名, 拍数]，3/4 拍，长音收尾 */
+  var MELODY = [
+    ["C4",.5],["C4",.5],["C4",.5],["G4",1.5],
+    ["E4",.5],["E4",.5],["E4",.5],["C4",1.5],
+    ["C4",.5],["E4",.5],["G4",.5],["G4",1.5],
+    ["F4",.5],["E4",.5],["D4",2],
+    ["D4",.5],["E4",.5],["F4",.5],["F4",1.5],
+    ["E4",.5],["D4",.5],["E4",.5],["C4",1.5],
+    ["C4",.5],["E4",.5],["D4",.5],["G4",1.5],
+    ["B3",.5],["D4",.5],["C4",2]
+  ];
+  var BGM_BPM = 100;
+  var bgmGain=null, bgmDelay=null, bgmTimer=null, bgmIdx=0, bgmNext=0;
+
+  function bgmScheduleNote(freq, t, dur){
+    var g=actx.createGain();
+    g.gain.setValueAtTime(0.0001,t);
+    g.gain.exponentialRampToValueAtTime(0.4,t+0.015);
+    g.gain.exponentialRampToValueAtTime(0.001,t+Math.max(0.45,dur*1.7));
+    var o1=actx.createOscillator(); o1.type="sine"; o1.frequency.value=freq;
+    var o2=actx.createOscillator(); o2.type="triangle"; o2.frequency.value=freq*2;
+    var g2=actx.createGain(); g2.gain.value=0.16;
+    o1.connect(g); o2.connect(g2); g2.connect(g);
+    g.connect(bgmGain);
+    if(bgmDelay){ try{ g.connect(bgmDelay); }catch(e){} }
+    var stopT=t+dur*1.8+0.15;
+    o1.start(t); o2.start(t);
+    o1.stop(stopT); o2.stop(stopT);
+  }
+  function bgmTick(){
+    if(!soundOn || !actx) return;
+    var spb=60/BGM_BPM;
+    while(bgmNext < actx.currentTime+0.25){
+      var item=MELODY[bgmIdx];
+      var dur=item[1]*spb;
+      bgmScheduleNote(NOTE_FREQ[item[0]], bgmNext, dur);
+      bgmNext += dur;
+      bgmIdx++;
+      if(bgmIdx>=MELODY.length){
+        bgmIdx=0;
+        bgmNext += spb*2; /* 一遍结束停两拍再循环 */
+      }
+    }
+  }
+  function startBGM(){
+    if(!actx || bgmTimer) return;
+    if(!bgmGain){
+      bgmGain=actx.createGain();
+      bgmGain.gain.value=0.05;
+      bgmGain.connect(actx.destination);
+      try{
+        bgmDelay=actx.createDelay(1.0);
+        bgmDelay.delayTime.value=0.27;
+        var fb=actx.createGain(); fb.gain.value=0.15;
+        var wet=actx.createGain(); wet.gain.value=0.22;
+        bgmDelay.connect(fb); fb.connect(bgmDelay);
+        bgmDelay.connect(wet); wet.connect(bgmGain);
+      }catch(e){ bgmDelay=null; }
+    }
+    bgmIdx=0;
+    bgmNext=actx.currentTime+0.1;
+    bgmTimer=setInterval(bgmTick, 50);
+  }
+  function stopBGM(){
+    if(bgmTimer){ clearInterval(bgmTimer); bgmTimer=null; }
+  }
+  document.addEventListener("visibilitychange", function(){
+    if(!actx) return;
+    if(document.hidden){
+      if(actx.state==="running"){ try{ actx.suspend(); }catch(e){} }
+    }else if(soundOn && actx.state==="suspended"){
+      try{ actx.resume(); }catch(e){}
+      bgmNext=actx.currentTime+0.1;
+    }
+  });
+
+})();
+</script>
+</body>
+</html>
